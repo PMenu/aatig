@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aatig - Global Enterprise Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Refined Color Palette */
+            --color-ink: #0a0a0a;
+            --color-ink-soft: #1a1a1a;
+            --color-ink-light: #2d2d2d;
+            --color-graphite: #4a4a4a;
+            --color-stone: #6b6b6b;
+            --color-fog: #9a9a9a;
+            --color-mist: #c4c4c4;
+            --color-cloud: #e8e8e8;
+            --color-pearl: #f4f3f1;
+            --color-ivory: #faf9f7;
+            --color-white: #ffffff;
+            
+            /* Accent Colors */
+            --color-brass: #b8956c;
+            --color-brass-light: #d4b896;
+            --color-brass-dark: #96764d;
+            --color-sage: #8b9a7c;
+            --color-navy: #1e3a5f;
+            
+            /* Semantic */
+            --bg-primary: var(--color-ivory);
+            --bg-secondary: var(--color-white);
+            --bg-dark: var(--color-ink);
+            --text-primary: var(--color-ink);
+            --text-secondary: var(--color-stone);
+            --text-muted: var(--color-fog);
+            --accent: var(--color-brass);
+            --accent-hover: var(--color-brass-dark);
+            --border: var(--color-cloud);
+            --border-light: var(--color-pearl);
+            
+            /* Typography */
+            --font-display: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Outfit', -apple-system, sans-serif;
+            
+            /* Spacing */
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            --space-3xl: 4rem;
+            --space-4xl: 6rem;
+            --space-5xl: 8rem;
+            
+            /* Animation */
+            --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --duration-fast: 200ms;
+            --duration-normal: 400ms;
+            --duration-slow: 700ms;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: var(--color-ink);
+                --bg-secondary: var(--color-ink-soft);
+                --bg-dark: var(--color-ink-light);
+                --text-primary: var(--color-pearl);
+                --text-secondary: var(--color-fog);
+                --text-muted: var(--color-stone);
+                --border: var(--color-ink-light);
+                --border-light: var(--color-ink-soft);
+                --accent: var(--color-brass-light);
+                --accent-hover: var(--color-brass);
+            }
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+
+        /* Selection */
+        ::selection {
+            background: var(--accent);
+            color: var(--color-white);
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-display);
+            font-weight: 400;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(250, 249, 247, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            transition: all var(--duration-normal) var(--ease-out);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            header {
+                background: rgba(10, 10, 10, 0.85);
+            }
+        }
+
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--space-lg) var(--space-xl);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            text-decoration: none;
+            letter-spacing: 0.15em;
+            transition: color var(--duration-fast) var(--ease-out);
+        }
+
+        .logo:hover {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: var(--space-2xl);
+            align-items: center;
+        }
+
+        nav a {
+            font-size: 0.8125rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            text-decoration: none;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            position: relative;
+            padding: var(--space-xs) 0;
+            transition: color var(--duration-fast) var(--ease-out);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform var(--duration-normal) var(--ease-out);
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--text-primary);
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: var(--space-sm);
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 1.5px;
+            background: var(--text-primary);
+            transition: all var(--duration-fast) var(--ease-out);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Page Container */
+        .page {
+            display: none;
+            opacity: 0;
+        }
+
+        .page.active {
+            display: block;
+            animation: pageReveal 0.8s var(--ease-out) forwards;
+        }
+
+        @keyframes pageReveal {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: var(--space-5xl) var(--space-xl);
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.3) contrast(1.1);
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(10, 10, 10, 0.7) 0%,
+                rgba(10, 10, 10, 0.4) 50%,
+                rgba(10, 10, 10, 0.7) 100%
+            );
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            color: var(--color-white);
+            position: relative;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--color-brass-light);
+            margin-bottom: var(--space-lg);
+            opacity: 0;
+            animation: fadeUp 0.8s var(--ease-out) 0.2s forwards;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: var(--space-xl);
+            opacity: 0;
+            animation: fadeUp 0.8s var(--ease-out) 0.4s forwards;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--color-brass-light);
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            font-weight: 300;
+            line-height: 1.8;
+            color: var(--color-mist);
+            max-width: 600px;
+            margin: 0 auto var(--space-2xl);
+            opacity: 0;
+            animation: fadeUp 0.8s var(--ease-out) 0.6s forwards;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: var(--space-lg);
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 0.8s var(--ease-out) 0.8s forwards;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-family: var(--font-body);
+            font-size: 0.8125rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: var(--space-md) var(--space-xl);
+            border: none;
+            cursor: pointer;
+            transition: all var(--duration-normal) var(--ease-out);
+        }
+
+        .btn-primary {
+            background: var(--color-brass);
+            color: var(--color-white);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-brass-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(184, 149, 108, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--color-white);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: var(--space-5xl) var(--space-xl);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--space-4xl);
+        }
+
+        .section-eyebrow {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: var(--space-md);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--text-primary);
+            margin-bottom: var(--space-lg);
+        }
+
+        .section-subtitle {
+            font-size: 1.0625rem;
+            font-weight: 300;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: var(--bg-dark);
+            padding: var(--space-4xl) var(--space-xl);
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: var(--space-xl);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: var(--space-lg);
+        }
+
+        .stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 6vw, 4.5rem);
+            font-weight: 400;
+            color: var(--color-brass-light);
+            line-height: 1;
+            margin-bottom: var(--space-sm);
+            letter-spacing: 0.02em;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--color-fog);
+        }
+
+        /* Card Grid */
+        .card-grid {
+            display: grid;
+            gap: var(--space-xl);
+        }
+
+        .card-grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .card-grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        }
+
+        .card-grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            overflow: hidden;
+            transition: all var(--duration-normal) var(--ease-out);
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+            border-color: var(--accent);
+        }
+
+        .card-image-wrap {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 16/10;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--duration-slow) var(--ease-out);
+        }
+
+        .card:hover .card-image {
+            transform: scale(1.05);
+        }
+
+        .card-category {
+            position: absolute;
+            top: var(--space-md);
+            left: var(--space-md);
+            font-size: 0.6875rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: var(--space-xs) var(--space-sm);
+            background: var(--bg-secondary);
+            color: var(--accent);
+        }
+
+        .card-body {
+            padding: var(--space-xl);
+        }
+
+        .card-title {
+            font-size: 1.375rem;
+            margin-bottom: var(--space-sm);
+            transition: color var(--duration-fast) var(--ease-out);
+        }
+
+        .card:hover .card-title {
+            color: var(--accent);
+        }
+
+        .card-description {
+            font-size: 0.9375rem;
+            font-weight: 300;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Content Block */
+        .content-block {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            padding: var(--space-2xl);
+            margin-bottom: var(--space-xl);
+            transition: all var(--duration-normal) var(--ease-out);
+        }
+
+        .content-block:hover {
+            border-color: var(--border);
+        }
+
+        .content-block h3 {
+            font-size: 1.5rem;
+            margin-bottom: var(--space-lg);
+            color: var(--text-primary);
+        }
+
+        .content-block p {
+            font-size: 1rem;
+            font-weight: 300;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: var(--space-md);
+        }
+
+        .content-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        .content-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            margin-bottom: var(--space-xl);
+            filter: grayscale(20%);
+            transition: filter var(--duration-normal) var(--ease-out);
+        }
+
+        .content-block:hover .content-image {
+            filter: grayscale(0%);
+        }
+
+        /* Timeline */
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            padding-left: var(--space-3xl);
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, var(--accent), var(--border));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: var(--space-2xl);
+            padding-bottom: var(--space-xl);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: calc(-1 * var(--space-3xl) - 4px);
+            top: 0;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--bg-primary);
+            border: 2px solid var(--accent);
+            transition: all var(--duration-fast) var(--ease-out);
+        }
+
+        .timeline-item:hover::before {
+            background: var(--accent);
+            transform: scale(1.3);
+        }
+
+        .timeline-year {
+            font-family: var(--font-display);
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: var(--space-sm);
+        }
+
+        .timeline-title {
+            font-size: 1.375rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .timeline-text {
+            font-size: 0.9375rem;
+            font-weight: 300;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Values Grid */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: var(--space-xl);
+        }
+
+        .value-card {
+            text-align: center;
+            padding: var(--space-2xl);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            transition: all var(--duration-normal) var(--ease-out);
+        }
+
+        .value-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .value-icon {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-lg);
+            display: block;
+            transition: transform var(--duration-normal) var(--ease-spring);
+        }
+
+        .value-card:hover .value-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .value-title {
+            font-size: 1.25rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .value-description {
+            font-size: 0.9375rem;
+            font-weight: 300;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Portfolio Filters */
+        .portfolio-filters {
+            display: flex;
+            gap: var(--space-sm);
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: var(--space-3xl);
+        }
+
+        .filter-btn {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: var(--space-sm) var(--space-lg);
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all var(--duration-fast) var(--ease-out);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--text-secondary);
+            color: var(--text-primary);
+        }
+
+        .filter-btn.active {
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            border-color: var(--text-primary);
+        }
+
+        /* Feature List */
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: var(--space-md) 0;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.9375rem;
+            font-weight: 300;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .feature-list li::before {
+            content: '→';
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-dark);
+            padding: var(--space-4xl) var(--space-xl);
+            margin-top: var(--space-4xl);
+        }
+
+        .footer-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: var(--space-3xl);
+        }
+
+        .footer-brand .logo {
+            color: var(--color-pearl);
+            display: inline-block;
+            margin-bottom: var(--space-lg);
+        }
+
+        .footer-brand p {
+            font-size: 0.9375rem;
+            font-weight: 300;
+            color: var(--color-fog);
+            line-height: 1.7;
+            max-width: 300px;
+        }
+
+        .footer-section h4 {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--color-fog);
+            margin-bottom: var(--space-lg);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: var(--space-sm);
+        }
+
+        .footer-links a {
+            font-size: 0.9375rem;
+            font-weight: 300;
+            color: var(--color-mist);
+            text-decoration: none;
+            transition: color var(--duration-fast) var(--ease-out);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-brass-light);
+        }
+
+        .footer-contact-text {
+            font-size: 0.9375rem;
+            font-weight: 300;
+            color: var(--color-mist);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .footer-inner {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                width: min(320px, 80vw);
+                flex-direction: column;
+                background: var(--bg-secondary);
+                padding: var(--space-5xl) var(--space-xl);
+                gap: var(--space-lg);
+                align-items: flex-start;
+                transform: translateX(100%);
+                transition: transform var(--duration-normal) var(--ease-out);
+                box-shadow: -20px 0 60px rgba(0, 0, 0, 0.1);
+            }
+
+            nav ul.active {
+                transform: translateX(0);
+            }
+
+            .hero-title {
+                font-size: clamp(2rem, 10vw, 3rem);
+            }
+
+            .section {
+                padding: var(--space-3xl) var(--space-md);
+            }
+
+            .card-grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr;
+                gap: var(--space-2xl);
+            }
+
+            .timeline {
+                padding-left: var(--space-xl);
+            }
+
+            .timeline-item::before {
+                left: calc(-1 * var(--space-xl) - 4px);
+            }
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .mb-0 { margin-bottom: 0; }
+        .mt-3xl { margin-top: var(--space-3xl); }
+        .mb-3xl { margin-bottom: var(--space-3xl); }
+
+        /* Focus States */
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Scroll animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all var(--duration-slow) var(--ease-out);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 100ms; }
+        .reveal-delay-2 { transition-delay: 200ms; }
+        .reveal-delay-3 { transition-delay: 300ms; }
+        .reveal-delay-4 { transition-delay: 400ms; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <a href="#" class="logo" data-page="home">AATIG</a>
+            <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="#" data-page="home" class="active">Home</a></li>
+                    <li><a href="#" data-page="about">About</a></li>
+                    <li><a href="#" data-page="history">History</a></li>
+                    <li><a href="#" data-page="mission">Mission</a></li>
+                    <li><a href="#" data-page="strategy">Strategy</a></li>
+                    <li><a href="#" data-page="services">Services</a></li>
+                    <li><a href="#" data-page="portfolio">Portfolio</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="hero-bg">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&h=1080&fit=crop" alt="Modern architecture">
+            </div>
+            <div class="hero-content">
+                <p class="hero-eyebrow">Global Enterprise Solutions</p>
+                <h1 class="hero-title">Building <em>Tomorrow's</em> Legacy Today</h1>
+                <p class="hero-description">A diversified holding company creating sustainable value through strategic investments, operational excellence, and unwavering commitment to innovation.</p>
+                <div class="hero-actions">
+                    <a href="#" class="btn btn-primary" data-page="about">Discover More</a>
+                    <a href="#" class="btn btn-outline" data-page="services">Our Services</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-section" id="statistics-section">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="4">0</div>
+                    <div class="stat-label">Cities</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="11">0</div>
+                    <div class="stat-label">Hotels</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="23">0</div>
+                    <div class="stat-label">Residential</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="2295">0</div>
+                    <div class="stat-label">Units</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="7">0</div>
+                    <div class="stat-label">Buildings</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="10">0</div>
+                    <div class="stat-label">Multi-purpose</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="4">0</div>
+                    <div class="stat-label">On-going</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <p class="section-eyebrow">Our Portfolio</p>
+                <h2 class="section-title">Sub-Companies</h2>
+                <p class="section-subtitle">Strategic investments across diverse sectors, unified by our commitment to excellence and innovation.</p>
+            </div>
+            <div class="card-grid card-grid-4">
+                <div class="card reveal">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&h=400&fit=crop" alt="RES" class="card-image">
+                        <span class="card-category">Main Division</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">RES</h3>
+                        <p class="card-description">Real Estate and Strategic Services — our flagship division providing comprehensive real estate solutions.</p>
+                    </div>
+                </div>
+                <div class="card reveal reveal-delay-1">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=600&h=400&fit=crop" alt="Trading" class="card-image">
+                        <span class="card-category">Commerce</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Trading</h3>
+                        <p class="card-description">International trading and commodity exchange services across global markets.</p>
+                    </div>
+                </div>
+                <div class="card reveal reveal-delay-2">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&h=400&fit=crop" alt="Entertainment" class="card-image">
+                        <span class="card-category">Media</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Entertainment</h3>
+                        <p class="card-description">Events, productions, and entertainment management for memorable experiences.</p>
+                    </div>
+                </div>
+                <div class="card reveal reveal-delay-3">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&h=400&fit=crop" alt="Hospitality" class="card-image">
+                        <span class="card-category">Services</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Hospitality</h3>
+                        <p class="card-description">Premium hotel and restaurant management delivering world-class experiences.</p>
+                    </div>
+                </div>
+                <div class="card reveal">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=400&fit=crop" alt="Asset Management" class="card-image">
+                        <span class="card-category">Financial</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Asset Management</h3>
+                        <p class="card-description">Portfolio and asset management solutions for optimal returns.</p>
+                    </div>
+                </div>
+                <div class="card reveal reveal-delay-1">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=400&fit=crop" alt="Facility Management" class="card-image">
+                        <span class="card-category">Building</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Facility Management</h3>
+                        <p class="card-description">Comprehensive facility and property management services.</p>
+                    </div>
+                </div>
+                <div class="card reveal reveal-delay-2">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=600&h=400&fit=crop" alt="Co-working" class="card-image">
+                        <span class="card-category">Workspace</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Co-working</h3>
+                        <p class="card-description">Innovative shared workspace solutions for modern businesses.</p>
+                    </div>
+                </div>
+                <div class="card reveal reveal-delay-3">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&h=400&fit=crop" alt="Residences" class="card-image">
+                        <span class="card-category">Living</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Residences</h3>
+                        <p class="card-description">Branded luxury residential developments for discerning clients.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about" class="page">
+        <section class="section" style="padding-top: calc(var(--space-5xl) + 80px);">
+            <div class="section-header">
+                <p class="section-eyebrow">Who We Are</p>
+                <h1 class="section-title">About Aatig</h1>
+                <p class="section-subtitle">A diversified holding company with strategic investments across multiple sectors.</p>
+            </div>
+
+            <div class="content-block reveal">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&h=400&fit=crop" alt="About Aatig" class="content-image">
+                <h3>Our Story</h3>
+                <p>Aatig is a leading global enterprise recognized for operational excellence and strategic vision. We are a diversified holding company with strategic investments across multiple sectors, creating sustainable value through innovation, operational excellence, and strategic partnerships.</p>
+                <p>Our portfolio spans real estate, trading, entertainment, hospitality, asset management, facility management, co-working spaces, and branded residences. Each of our sub-companies operates with autonomy while benefiting from our shared resources, expertise, and strategic direction.</p>
+            </div>
+
+            <div class="card-grid card-grid-3 mt-3xl">
+                <div class="card reveal">
+                    <div class="card-body">
+                        <h3 class="card-title">🌍 Global Presence</h3>
+                        <p class="card-description">Operating across multiple continents with a diverse portfolio of businesses and investments spanning key markets worldwide.</p>
+                    </div>
+                </div>
+                <div class="card reveal reveal-delay-1">
+                    <div class="card-body">
+                        <h3 class="card-title">💡 Innovation Driven</h3>
+                        <p class="card-description">Constantly pushing boundaries and embracing new technologies to stay ahead of market trends and opportunities.</p>
+                    </div>
+                </div>
+                <div class="card reveal reveal-delay-2">
+                    <div class="card-body">
+                        <h3 class="card-title">🤝 Partnership Focus</h3>
+                        <p class="card-description">Building lasting relationships with stakeholders, clients, and partners worldwide through mutual trust and shared success.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- HISTORY PAGE -->
+    <div id="history" class="page">
+        <section class="section" style="padding-top: calc(var(--space-5xl) + 80px);">
+            <div class="section-header">
+                <p class="section-eyebrow">Our Journey</p>
+                <h1 class="section-title">History</h1>
+                <p class="section-subtitle">A journey of growth, innovation, and excellence spanning over a decade.</p>
+            </div>
+
+            <div class="content-block reveal mb-3xl">
+                <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1200&h=350&fit=crop" alt="Company History" class="content-image">
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <span class="timeline-year">2010</span>
+                    <h3 class="timeline-title">Foundation</h3>
+                    <p class="timeline-text">Aatig was established with a vision to create a diversified holding company focused on strategic investments across key sectors.</p>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-year">2012</span>
+                    <h3 class="timeline-title">RES Launch</h3>
+                    <p class="timeline-text">Launched our flagship Real Estate and Strategic Services division, marking our entry into the property development sector.</p>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-year">2015</span>
+                    <h3 class="timeline-title">Portfolio Expansion</h3>
+                    <p class="timeline-text">Expanded into trading, entertainment, and hospitality sectors, diversifying our business portfolio and market presence.</p>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-year">2018</span>
+                    <h3 class="timeline-title">Service Innovation</h3>
+                    <p class="timeline-text">Introduced asset management, facility management, and co-working space solutions to meet evolving market demands.</p>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-year">2021</span>
+                    <h3 class="timeline-title">Luxury Residences</h3>
+                    <p class="timeline-text">Launched branded residences division, entering the premium residential development market with signature luxury projects.</p>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-year">2024</span>
+                    <h3 class="timeline-title">Global Recognition</h3>
+                    <p class="timeline-text">Achieved international recognition for operational excellence and sustainable business practices across all divisions.</p>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-year">2025</span>
+                    <h3 class="timeline-title">Future Forward</h3>
+                    <p class="timeline-text">Continuing our journey of innovation and growth, with strategic investments in emerging markets and sustainable technologies.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- MISSION PAGE -->
+    <div id="mission" class="page">
+        <section class="section" style="padding-top: calc(var(--space-5xl) + 80px);">
+            <div class="section-header">
+                <p class="section-eyebrow">Our Purpose</p>
+                <h1 class="section-title">Mission, Vision & Values</h1>
+                <p class="section-subtitle">The core principles that guide everything we do.</p>
+            </div>
+
+            <div class="card-grid card-grid-2 mb-3xl">
+                <div class="content-block reveal">
+                    <h3>🎯 Our Mission</h3>
+                    <p>To create sustainable value through innovation, operational excellence, and strategic partnerships. We are committed to delivering exceptional results for our stakeholders while maintaining the highest standards of integrity and responsibility.</p>
+                </div>
+                <div class="content-block reveal reveal-delay-1">
+                    <h3>🔭 Our Vision</h3>
+                    <p>To be a leading global enterprise recognized for operational excellence and strategic vision. We aspire to be the partner of choice for businesses seeking growth, innovation, and sustainable success.</p>
+                </div>
+            </div>
+
+            <div class="content-block reveal mb-3xl">
+                <h3>🚀 Strategic Goals</h3>
+                <ul class="feature-list">
+                    <li>Expand our global presence across key markets and sectors</li>
+                    <li>Drive innovation and digital transformation across all divisions</li>
+                    <li>Achieve sustainable growth while maintaining operational excellence</li>
+                    <li>Foster strategic partnerships and collaborative relationships</li>
+                    <li>Deliver exceptional value to all stakeholders</li>
+                    <li>Lead in sustainability and responsible business practices</li>
+                </ul>
+            </div>
+
+            <div class="section-header mt-3xl">
+                <h2 class="section-title">Core Values</h2>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-card reveal">
+                    <span class="value-icon">🛡️</span>
+                    <h3 class="value-title">Integrity</h3>
+                    <p class="value-description">Transparent and ethical business practices in everything we do.</p>
+                </div>
+                <div class="value-card reveal reveal-delay-1">
+                    <span class="value-icon">⭐</span>
+                    <h3 class="value-title">Excellence</h3>
+                    <p class="value-description">Commitment to the highest standards of quality and performance.</p>
+                </div>
+                <div class="value-card reveal reveal-delay-2">
+                    <span class="value-icon">💡</span>
+                    <h3 class="value-title">Innovation</h3>
+                    <p class="value-description">Continuous improvement and forward thinking in all endeavors.</p>
+                </div>
+                <div class="value-card reveal reveal-delay-3">
+                    <span class="value-icon">🌱</span>
+                    <h3 class="value-title">Sustainability</h3>
+                    <p class="value-description">Responsible growth for future generations.</p>
+                </div>
+                <div class="value-card reveal reveal-delay-4">
+                    <span class="value-icon">🤝</span>
+                    <h3 class="value-title">Partnership</h3>
+                    <p class="value-description">Collaborative approach with all stakeholders.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- STRATEGY PAGE -->
+    <div id="strategy" class="page">
+        <section class="section" style="padding-top: calc(var(--space-5xl) + 80px);">
+            <div class="section-header">
+                <p class="section-eyebrow">Our Approach</p>
+                <h1 class="section-title">Strategy</h1>
+                <p class="section-subtitle">Driving growth through strategic vision and operational excellence.</p>
+            </div>
+
+            <div class="content-block reveal mb-3xl">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=350&fit=crop" alt="Strategy" class="content-image">
+                <h3>Strategic Approach</h3>
+                <p>Our strategy is built on three fundamental pillars: diversification, innovation, and operational excellence. We believe in creating sustainable value by investing in high-growth sectors, fostering innovation across our portfolio, and maintaining the highest standards of operational performance.</p>
+                <p>Through strategic partnerships and a focus on emerging opportunities, we position ourselves at the forefront of industry trends while maintaining financial discipline and risk management.</p>
+            </div>
+
+            <div class="section-header">
+                <h2 class="section-title">Strategic Pillars</h2>
+            </div>
+
+            <div class="card-grid card-grid-3">
+                <div class="card reveal">
+                    <div class="card-body">
+                        <h3 class="card-title">🎯 Market Leadership</h3>
+                        <p class="card-description">Establishing dominant positions in key sectors through strategic acquisitions, organic growth, and continuous innovation.</p>
+                    </div>
+                </div>
+                <div class="card reveal reveal-delay-1">
+                    <div class="card-body">
+                        <h3 class="card-title">🌐 Global Expansion</h3>
+                        <p class="card-description">Expanding our footprint across international markets, leveraging local expertise while maintaining global standards.</p>
+                    </div>
+                </div>
+                <div class="card reveal reveal-delay-2">
+                    <div class="card-body">
+                        <h3 class="card-title">💼 Portfolio Optimization</h3>
+                        <p class="card-description">Continuously evaluating and optimizing our business portfolio to maximize value creation.</p>
+                    </div>
+                </div>
+                <div class="card reveal">
+                    <div class="card-body">
+                        <h3 class="card-title">🔬 Innovation & Technology</h3>
+                        <p class="card-description">Investing in cutting-edge technologies and innovative solutions to drive efficiency and competitive advantages.</p>
+                    </div>
+                </div>
+                <div class="card reveal reveal-delay-1">
+                    <div class="card-body">
+                        <h3 class="card-title">🌿 Sustainable Growth</h3>
+                        <p class="card-description">Prioritizing sustainable business practices that create long-term value while minimizing environmental impact.</p>
+                    </div>
+                </div>
+                <div class="card reveal reveal-delay-2">
+                    <div class="card-body">
+                        <h3 class="card-title">👥 Talent Development</h3>
+                        <p class="card-description">Building exceptional teams and fostering a culture of excellence, innovation, and continuous learning.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-block reveal mt-3xl">
+                <h3>Growth Vision</h3>
+                <p>Looking ahead, we are focused on accelerating growth across our portfolio companies while maintaining our commitment to operational excellence. Our vision includes expanding into emerging markets, investing in digital transformation, and developing new business models that address evolving customer needs.</p>
+                <p>We are committed to creating a resilient, diversified portfolio that delivers consistent value to stakeholders while positioning Aatig as a leader in each sector we serve.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- SERVICES PAGE -->
+    <div id="services" class="page">
+        <section class="section" style="padding-top: calc(var(--space-5xl) + 80px);">
+            <div class="section-header">
+                <p class="section-eyebrow">What We Offer</p>
+                <h1 class="section-title">Services</h1>
+                <p class="section-subtitle">Comprehensive solutions across diverse sectors.</p>
+            </div>
+
+            <div class="card-grid card-grid-2">
+                <div class="card reveal">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=400&fit=crop" alt="RES" class="card-image">
+                        <span class="card-category">Main Division</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">RES — Real Estate & Strategic Services</h3>
+                        <p class="card-description">Our flagship division provides comprehensive real estate solutions including property development, investment management, strategic consulting, and portfolio optimization services.</p>
+                    </div>
+                </div>
+                <div class="card reveal reveal-delay-1">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=800&h=400&fit=crop" alt="Trading" class="card-image">
+                        <span class="card-category">Commerce</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Trading Division</h3>
+                        <p class="card-description">International trading and commodity exchange services covering import/export operations, supply chain management, and global market access.</p>
+                    </div>
+                </div>
+                <div class="card reveal">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&h=400&fit=crop" alt="Entertainment" class="card-image">
+                        <span class="card-category">Media</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Entertainment Services</h3>
+                        <p class="card-description">Full-service entertainment management including event production, media content creation, venue management, and experiential marketing.</p>
+                    </div>
+                </div>
+                <div class="card reveal reveal-delay-1">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=400&fit=crop" alt="Hospitality" class="card-image">
+                        <span class="card-category">Services</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Hospitality Management</h3>
+                        <p class="card-description">Premium hotel and restaurant management services, offering exceptional guest experiences and operational excellence.</p>
+                    </div>
+                </div>
+                <div class="card reveal">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=400&fit=crop" alt="Asset Management" class="card-image">
+                        <span class="card-category">Financial</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Asset Management</h3>
+                        <p class="card-description">Professional portfolio and asset management solutions including investment strategy, risk management, and performance optimization.</p>
+                    </div>
+                </div>
+                <div class="card reveal reveal-delay-1">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&h=400&fit=crop" alt="Facility Management" class="card-image">
+                        <span class="card-category">Building</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Facility Management</h3>
+                        <p class="card-description">Comprehensive facility and property management services ensuring operational efficiency and sustainable operations.</p>
+                    </div>
+                </div>
+                <div class="card reveal">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800&h=400&fit=crop" alt="Co-working" class="card-image">
+                        <span class="card-category">Workspace</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Co-working Spaces</h3>
+                        <p class="card-description">Innovative shared workspace solutions featuring flexible membership options, premium amenities, and collaborative environments.</p>
+                    </div>
+                </div>
+                <div class="card reveal reveal-delay-1">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&h=400&fit=crop" alt="Residences" class="card-image">
+                        <span class="card-category">Living</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Branded Residences</h3>
+                        <p class="card-description">Luxury residential developments offering exceptional living experiences with premium amenities and world-class design.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PORTFOLIO PAGE -->
+    <div id="portfolio" class="page">
+        <section class="section" style="padding-top: calc(var(--space-5xl) + 80px);">
+            <div class="section-header">
+                <p class="section-eyebrow">Our Work</p>
+                <h1 class="section-title">Portfolio</h1>
+                <p class="section-subtitle">Showcasing excellence across our diverse business sectors.</p>
+            </div>
+
+            <div class="portfolio-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="RES">RES</button>
+                <button class="filter-btn" data-filter="Trading">Trading</button>
+                <button class="filter-btn" data-filter="Entertainment">Entertainment</button>
+                <button class="filter-btn" data-filter="Hospitality">Hospitality</button>
+                <button class="filter-btn" data-filter="Asset Management">Asset Mgmt</button>
+                <button class="filter-btn" data-filter="Facility Management">Facility Mgmt</button>
+                <button class="filter-btn" data-filter="Co-working">Co-working</button>
+                <button class="filter-btn" data-filter="Residences">Residences</button>
+            </div>
+
+            <div class="card-grid card-grid-3" id="portfolio-grid">
+                <div class="card reveal" data-category="RES">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&h=400&fit=crop" alt="RES Development" class="card-image">
+                        <span class="card-category">RES</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">RES Development Project</h3>
+                        <p class="card-description">Large-scale real estate development project featuring mixed-use properties across prime locations.</p>
+                    </div>
+                </div>
+                <div class="card reveal reveal-delay-1" data-category="Trading">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=600&h=400&fit=crop" alt="Trading Network" class="card-image">
+                        <span class="card-category">Trading</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Trading Network Expansion</h3>
+                        <p class="card-description">International commodity trading network spanning multiple continents with strategic partnerships.</p>
+                    </div>
+                </div>
+                <div class="card reveal reveal-delay-2" data-category="Hospitality">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&h=400&fit=crop" alt="Premium Hotels" class="card-image">
+                        <span class="card-category">Hospitality</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Premium Hotel Chain</h3>
+                        <p class="card-description">Luxury hotel and resort operations delivering world-class hospitality experiences.</p>
+                    </div>
+                </div>
+                <div class="card reveal" data-category="Entertainment">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&h=400&fit=crop" alt="Innovation Summit" class="card-image">
+                        <span class="card-category">Entertainment</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Innovation Summit 2024</h3>
+                        <p class="card-description">Major industry event bringing together thought leaders and innovators globally.</p>
+                    </div>
+                </div>
+                <div class="card reveal reveal-delay-1" data-category="Asset Management">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=400&fit=crop" alt="Portfolio Growth" class="card-image">
+                        <span class="card-category">Asset Mgmt</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Portfolio Growth Initiative</h3>
+                        <p class="card-description">Strategic asset management program optimizing returns across diversified portfolios.</p>
+                    </div>
+                </div>
+                <div class="card reveal reveal-delay-2" data-category="Facility Management">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=400&fit=crop" alt="Sustainable Facility" class="card-image">
+                        <span class="card-category">Facility Mgmt</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Sustainable Facility Network</h3>
+                        <p class="card-description">Green facility management implementing sustainable practices across properties.</p>
+                    </div>
+                </div>
+                <div class="card reveal" data-category="Co-working">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=600&h=400&fit=crop" alt="Workspace Hub" class="card-image">
+                        <span class="card-category">Co-working</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Modern Workspace Hub</h3>
+                        <p class="card-description">State-of-the-art co-working facilities with premium amenities and collaborative spaces.</p>
+                    </div>
+                </div>
+                <div class="card reveal reveal-delay-1" data-category="Residences">
+                    <div class="card-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&h=400&fit=crop" alt="Branded Residential" class="card-image">
+                        <span class="card-category">Residences</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Branded Residential Complex</h3>
+                        <p class="card-description">Luxury residential community with world-class amenities and lifestyle services.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a href="#" class="logo" data-page="home">AATIG</a>
+                <p>A diversified holding company creating sustainable value through innovation and operational excellence across multiple sectors.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul class="footer-links">
+                    <li><a href="#" data-page="about">About Us</a></li>
+                    <li><a href="#" data-page="history">Our History</a></li>
+                    <li><a href="#" data-page="mission">Mission & Vision</a></li>
+                    <li><a href="#" data-page="strategy">Strategy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:info@aatig.com">info@aatig.com</a></li>
+                    <li><a href="tel:+1234567890">+1 (234) 567-890</a></li>
+                    <li><span class="footer-contact-text">Global Headquarters</span></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('nav a, .logo, .footer-links a[data-page], .btn[data-page]');
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('nav ul');
+
+        function showPage(pageId) {
+            pages.forEach(page => page.classList.remove('active'));
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) targetPage.classList.add('active');
+
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.dataset.page === pageId);
+            });
+
+            window.scrollTo(0, 0);
+
+            if (navMenu.classList.contains('active')) {
+                navMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+                hamburger.setAttribute('aria-expanded', 'false');
+            }
+
+            // Trigger reveal animations
+            setTimeout(() => initRevealAnimations(), 100);
+
+            // Reset and trigger stats if home
+            if (pageId === 'home') {
+                resetStats();
+                setTimeout(() => triggerStatsAnimation(), 300);
+            }
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage(link.dataset.page || 'home');
+            });
+        });
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+            hamburger.setAttribute('aria-expanded', navMenu.classList.contains('active'));
+        });
+
+        // Reveal animations
+        function initRevealAnimations() {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            reveals.forEach(el => {
+                el.classList.remove('visible');
+                observer.observe(el);
+            });
+        }
+
+        // Stats counter animation
+        let statsAnimated = false;
+        let statsObserver = null;
+
+        function animateCounter(el, target, duration = 2000) {
+            if (!el || !target) return;
+            target = parseInt(target);
+            let startTime = null;
+
+            function easeOut(t) {
+                return 1 - Math.pow(1 - t, 3);
+            }
+
+            function step(ts) {
+                if (!startTime) startTime = ts;
+                let progress = Math.min((ts - startTime) / duration, 1);
+                let current = Math.floor(easeOut(progress) * target);
+                el.textContent = current.toLocaleString();
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                } else {
+                    el.textContent = target.toLocaleString();
+                }
+            }
+            requestAnimationFrame(step);
+        }
+
+        function resetStats() {
+            statsAnimated = false;
+            document.querySelectorAll('.stat-number').forEach(el => {
+                el.textContent = '0';
+            });
+        }
+
+        function triggerStatsAnimation() {
+            const statsSection = document.getElementById('statistics-section');
+            if (!statsSection) return;
+
+            // Clean up previous observer
+            if (statsObserver) {
+                statsObserver.disconnect();
+            }
+
+            statsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !statsAnimated) {
+                        statsAnimated = true;
+                        document.querySelectorAll('.stat-number').forEach((el, idx) => {
+                            setTimeout(() => {
+                                animateCounter(el, el.dataset.target, 2000);
+                            }, idx * 100);
+                        });
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            statsObserver.observe(statsSection);
+        }
+
+        // Portfolio filters
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const portfolioCards = document.querySelectorAll('#portfolio-grid .card');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                portfolioCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'block';
+                        setTimeout(() => card.classList.add('visible'), 50);
+                    } else {
+                        card.style.display = 'none';
+                        card.classList.remove('visible');
+                    }
+                });
+            });
+        });
+
+        // Initialize
+        showPage('home');
+        
+        // Ensure stats animate on initial load after a brief delay
+        window.addEventListener('load', () => {
+            resetStats();
+            setTimeout(() => triggerStatsAnimation(), 500);
+        });
+    </script>
+</body>
+</html>
